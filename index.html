@@ -11,7 +11,7 @@
   <meta property="og:description" content="Một món quà nhỏ dành riêng cho bạn 💌" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎂%3C/text%3E%3C/svg%3E" />
   <link rel="preload" as="image" href="assets/cats.webp" />
-  <title>Ccdaiskho</title>
+  <title>Chúc Mừng Sinh Nhật Vũ Khánh Hà (29/11/2011)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
@@ -354,7 +354,6 @@
       <select id="matrixColorSelect"><option value="mix">Hồng &amp; Cyan</option><option value="pink">Hồng</option><option value="cyan">Cyan</option><option value="violet">Tím</option></select></div>
     <div class="row"><label for="musicToggle">Nhạc nền</label><input class="sw" type="checkbox" id="musicToggle" checked /></div>
     <div class="row"><label for="sfxToggle">Hiệu ứng âm thanh</label><input class="sw" type="checkbox" id="sfxToggle" checked /></div>
-    <div class="row"><label for="bookToggle">Sách kỷ niệm (lật trang)</label><input class="sw" type="checkbox" id="bookToggle" checked /></div>
     <div class="row"><label for="burstToggle">Hạt &amp; confetti khi chạm</label><input class="sw" type="checkbox" id="burstToggle" checked /></div>
     <div class="row"><label for="particleToggle">Hiệu ứng hạt (tắt nếu máy yếu)</label><input class="sw" type="checkbox" id="particleToggle" checked /></div>
     <button class="glass-btn" id="replayBtn" type="button">↻ Xem lại từ đầu</button>
@@ -362,8 +361,8 @@
 
   <section class="scene on" id="gate">
     <div class="ld-wrap"><div class="ld-ring"></div><div class="ld-gift">🎁</div></div>
-    <h2 class="ld-title" id="ldTitle">Chờ đợi là hạnh phúc ✨</h2>
-    <p class="ld-sub">Đang chuẩn bị món quà...</p>
+    <h2 class="ld-title" id="ldTitle">Đang chuẩn bị món quà...</h2>
+    <p class="ld-sub">Chờ đợi là hạnh phúc ✨</p>
     <div class="ld-bar"><i id="ldFill"></i></div>
     <div class="ld-pct" id="ldPct">0%</div>
     <button class="glass-btn btn-gold start-btn" id="gateBtn" type="button" hidden>Mở quà 🎁</button>
@@ -438,7 +437,7 @@
 
     const $ = (id) => document.getElementById(id);
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let S = { music: true, sfx: true, book: true, burst: true, color: "mix", particles: true };
+    let S = { music: true, sfx: true, burst: true, color: "mix", particles: true };
     try { Object.assign(S, JSON.parse(localStorage.getItem("bdayHa") || "{}")); } catch (e) {}
     if (!["mix", "pink", "cyan", "violet"].includes(S.color)) S.color = "mix";
     const saveS = () => { try { localStorage.setItem("bdayHa", JSON.stringify(S)); } catch (e) {} };
@@ -514,11 +513,11 @@
 
     /* ---------- Nhạc nền ---------- */
     const music = new Audio(CONFIG.musicFile);
-    music.loop = true; music.preload = "auto"; music.volume = 0.5;
+    music.loop = true; music.preload = "auto"; music.volume = 0.2;
     let musicReady = false, started = false;
     music.addEventListener("canplaythrough", () => { musicReady = true; });
     music.addEventListener("error", () => { musicReady = true; });
-    const MUSIC_VOL = 0.5; let fadeT = 0;
+    const MUSIC_VOL = 0.2; let fadeT = 0;
     function fadeTo(v, ms, done) {
       clearInterval(fadeT);
       const v0 = music.volume, t0 = performance.now();
@@ -1323,8 +1322,6 @@
     $("matrixColorSelect").onchange = (e) => { S.color = e.target.value; saveS(); buildAtlas(); };
     $("musicToggle").checked = S.music; $("musicToggle").onchange = (e) => { S.music = e.target.checked; saveS(); syncMusic(); };
     $("sfxToggle").checked = S.sfx; $("sfxToggle").onchange = (e) => { S.sfx = e.target.checked; AudioFX.setEnabled(S.sfx); saveS(); if (S.sfx) AudioFX.click(); };
-    $("bookToggle").checked = S.book; $("bookWrapper").style.display = S.book ? "block" : "none";
-    $("bookToggle").onchange = (e) => { S.book = e.target.checked; saveS(); $("bookWrapper").style.display = S.book ? "block" : "none"; };
     $("burstToggle").checked = S.burst; $("burstToggle").onchange = (e) => { S.burst = e.target.checked; saveS(); };
 
     /* ---------- Nút tắt hạt (dành cho máy yếu) ---------- */
